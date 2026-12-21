@@ -33,8 +33,8 @@ export const config = {
   },
 };
 
-export function requireDiscordConfig() {
-  const missing = ['DISCORD_TOKEN', 'DISCORD_CLIENT_ID'].filter((k) => !process.env[k]?.trim());
+export function requireDiscordConfig({ needClientId = false } = {}) {
+  const missing = ['DISCORD_TOKEN', ...(needClientId ? ['DISCORD_CLIENT_ID'] : [])].filter((k) => !process.env[k]?.trim());
   if (missing.length) {
     console.error(`Faltam variáveis no .env: ${missing.join(', ')}. Copie o .env.example para .env e preencha.`);
     process.exit(1);

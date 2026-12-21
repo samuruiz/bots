@@ -1,4 +1,4 @@
-import { Client, Collection, Events, GatewayIntentBits, MessageFlags, Partials } from 'discord.js';
+import { Client, Collection, Events, GatewayIntentBits, MessageFlags, Partials, Routes } from 'discord.js';
 import { config, requireDiscordConfig } from './config.js';
 import { commands } from './commands/index.js';
 import { ask } from './ai.js';
@@ -18,8 +18,19 @@ const client = new Client({
 
 client.commands = new Collection(commands.map((c) => [c.data.name, c]));
 
-client.once(Events.ClientReady, (c) => {
+client.once(Events.ClientReady, async (c) => {
   console.log(`✅ Online como ${c.user.tag} em ${c.guilds.cache.size} servidor(es).`);
+  // Registra os comandos de barra automaticamente ao ligar (não precisa rodar "npm run deploy").
+  try {
+    const body = commands.map((cmd) => cmd.data.toJSON());
+    const route = config.guildId
+      ? Routes.applicationGuildCommands(c.user.id, config.guildId)
+      : Routes.applicationCommands(c.user.id);
+    await c.rest.put(route, { body });
+    console.log(`✅ ${body.length} comandos registrados ${config.guildId ? 'no servidor' : 'globalmente (podem levar até 1h para aparecer)'}.`);
+  } catch (err) {
+    console.error('Não consegui registrar os comandos:', err?.message ?? err);
+  }
   if (!config.ai.enabled) console.warn('[IA] ANTHROPIC_API_KEY não definida: as respostas com IA estão desligadas.');
   c.user.setActivity(`/ajuda • ${config.server.ip}`);
   scheduleDaily(c);

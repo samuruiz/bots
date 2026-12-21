@@ -58,8 +58,7 @@ Precisa do [Node.js](https://nodejs.org) 18.17 ou mais novo.
 
 ```bash
 npm install
-npm run deploy   # registra os comandos de barra (rode de novo sempre que mudar comandos)
-npm start
+npm start        # o bot registra os comandos de barra sozinho ao ligar
 ```
 
 ---
@@ -72,11 +71,11 @@ O bot precisa ficar ligado o tempo todo num computador. Se você desligar o PC, 
 
 O plano grátis da [Discloud](https://discloud.com) dá 100 MB de RAM para 1 bot, o que é suficiente para este bot. A limitação é que o reinício automático em caso de erro só existe nos planos pagos.
 
-1. Rode `npm run deploy` uma vez no seu PC para registrar os comandos.
-2. Crie uma conta na Discloud.
-3. Compacte a pasta do projeto em `.zip` **sem** `node_modules`, `.env` e `.git`. O arquivo `discloud.config` já está pronto na raiz.
-4. Envie o `.zip` pelo painel da Discloud (ou pelo bot deles no Discord).
-5. No painel do app, vá em **Variables** e use **Paste .env** para colar o conteúdo do seu `.env`. Depois faça um rebuild.
+1. Entre em [discloud.com](https://discloud.com), clique em **Enter** e faça login.
+2. Vá em [Applications](https://discloud.com/dashboard) e clique em **+ Upload** (canto superior direito).
+3. Escolha **Upload ZIP** e envie um `.zip` do projeto **sem** `node_modules`, `.env` e `.git`. O `discloud.config` já está pronto na raiz.
+4. No painel do app, vá em **Variables**, use **Paste .env** e cole o conteúdo do seu `.env` preenchido. Salve e faça um rebuild.
+5. Pronto: ao ligar, o bot registra os comandos de barra sozinho. Use `/ajuda` no seu servidor para testar.
 
 ### Opção B: Oracle Cloud Always Free (mais potente)
 
@@ -90,7 +89,6 @@ A [Oracle Cloud](https://www.oracle.com/cloud/free/) tem uma máquina virtual gr
    git clone https://github.com/samuruiz/bots.git && cd bots
    npm install
    nano .env        # cole suas variáveis
-   npm run deploy
    ```
 3. Use o PM2 para o bot continuar rodando mesmo depois de fechar o SSH e voltar sozinho se cair ou se a máquina reiniciar:
    ```bash

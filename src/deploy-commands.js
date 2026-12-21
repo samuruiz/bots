@@ -1,9 +1,9 @@
-// Registra os comandos de barra (/ip, /piadas...) no Discord. Rode uma vez com: npm run deploy
+// Registra os comandos de barra manualmente (opcional: o bot já faz isso sozinho ao ligar). Uso: npm run deploy
 import { REST, Routes } from 'discord.js';
 import { config, requireDiscordConfig } from './config.js';
 import { commands } from './commands/index.js';
 
-requireDiscordConfig();
+requireDiscordConfig({ needClientId: true });
 
 const rest = new REST().setToken(config.token);
 const body = commands.map((c) => c.data.toJSON());
