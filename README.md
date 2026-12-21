@@ -52,7 +52,11 @@ Copie `.env.example` para `.env` e preencha. As principais variáveis:
 
 As piadas e curiosidades ficam em `src/data/piadas.js` e `src/data/curiosidades.js`. É só editar.
 
-## 4. Rodar no seu PC (para testar)
+## 4. Rodar no seu PC
+
+**Windows, jeito fácil:** dê dois cliques no `iniciar-bot.bat`. Ele instala o Node.js se precisar, instala as dependências, abre o `.env` no Bloco de Notas para você preencher e liga o bot. Se o bot cair, ele reinicia sozinho. O bot fica online enquanto a janela estiver aberta.
+
+**Pelo terminal:**
 
 Precisa do [Node.js](https://nodejs.org) 18.17 ou mais novo.
 
