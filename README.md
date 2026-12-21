@@ -81,22 +81,18 @@ O plano grátis da [Discloud](https://discloud.com) dá 100 MB de RAM para 1 bot
 
 A [Oracle Cloud](https://www.oracle.com/cloud/free/) tem uma máquina virtual gratuita para sempre, bem mais forte que a Discloud. É um pouco mais técnico, e o cadastro pede verificação de conta (normalmente com cartão, sem cobrança).
 
-1. Crie a conta e uma instância **Ubuntu** no shape **Ampere A1** (ou a VM AMD micro grátis).
-2. Conecte por SSH e instale o Node.js e o projeto:
-   ```bash
-   curl -fsSL https://deb.nodesource.com/setup_22.x | sudo -E bash -
-   sudo apt-get install -y nodejs git
-   git clone https://github.com/samuruiz/bots.git && cd bots
-   npm install
-   nano .env        # cole suas variáveis
+1. Crie a conta em [oracle.com/cloud/free](https://www.oracle.com/cloud/free/).
+2. No painel, vá em **Compute > Instances > Create instance**. Em **Image**, escolha **Ubuntu**. Em **Shape**, escolha **Ampere (VM.Standard.A1.Flex)** com 1 OCPU e 6 GB (ou a **VM.Standard.E2.1.Micro**), as duas marcadas como *Always Free-eligible*. Em **Add SSH keys**, clique em **Save private key** e guarde o arquivo `.key`.
+3. Quando a instância ficar verde (*Running*), copie o **Public IP address** e conecte pelo terminal do Windows (PowerShell):
+   ```powershell
+   ssh -i C:\caminho\da\chave.key ubuntu@IP_PUBLICO
    ```
-3. Use o PM2 para o bot continuar rodando mesmo depois de fechar o SSH e voltar sozinho se cair ou se a máquina reiniciar:
+4. Já dentro da máquina, rode este comando. Ele instala tudo, abre o `.env` para você preencher e liga o bot com o PM2 (que reinicia o bot sozinho se ele cair ou se a máquina reiniciar):
    ```bash
-   sudo npm install -g pm2
-   pm2 start src/index.js --name bot-minecraft
-   pm2 save
-   pm2 startup     # rode o comando que ele mostrar
+   curl -fsSL https://raw.githubusercontent.com/samuruiz/bots/main/scripts/instalar-oracle.sh | bash
    ```
+   Rodar o mesmo comando de novo depois atualiza o bot.
+5. Para ver os logs: `pm2 logs bot-minecraft`.
 
 > A Oracle pode desligar máquinas grátis que ficam muito paradas por 7 dias. Um bot pequeno às vezes cai nessa regra; se acontecer, é só ligar a instância de novo pelo painel.
 
